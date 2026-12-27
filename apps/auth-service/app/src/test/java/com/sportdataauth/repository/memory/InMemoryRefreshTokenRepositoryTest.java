@@ -134,6 +134,18 @@ public class InMemoryRefreshTokenRepositoryTest {
     }
 
     @Test
+    void shouldThrowWhenFindingByEmptyTokenHash() {
+        String newTokenHash = "";
+        assertThrows(InvalidRequestException.class, () -> refreshTokenRepository.findByTokenHash(newTokenHash));
+    }
+
+    @Test
+    void shouldThrowWhenFindingByBlankTokenHash() {
+        String newTokenHash = "   ";
+        assertThrows(InvalidRequestException.class, () -> refreshTokenRepository.findByTokenHash(newTokenHash));
+    }
+
+    @Test
     void shouldConsumeValidRefreshToken() {
         RefreshToken refreshToken = createValidRefreshToken();
         refreshTokenRepository.save(refreshToken);
@@ -251,6 +263,26 @@ public class InMemoryRefreshTokenRepositoryTest {
     }
 
     @Test
+    void shouldThrowWhenConsumingByEmptyTokenHash() {
+        RefreshToken refreshToken = createValidRefreshToken();
+        refreshTokenRepository.save(refreshToken);
+        long timeOffset = 2000L;
+        Instant now = expiresAt.minusMillis(timeOffset);
+
+        assertThrows(InvalidRequestException.class, () -> refreshTokenRepository.consumeValidByTokenHash("", now));
+    }
+
+    @Test
+    void shouldThrowWhenConsumingByBlankTokenHash() {
+        RefreshToken refreshToken = createValidRefreshToken();
+        refreshTokenRepository.save(refreshToken);
+        long timeOffset = 2000L;
+        Instant now = expiresAt.minusMillis(timeOffset);
+
+        assertThrows(InvalidRequestException.class, () -> refreshTokenRepository.consumeValidByTokenHash("   ", now));
+    }
+
+    @Test
     void shouldThrowWhenConsumingWithNullNow() {
         RefreshToken refreshToken = createValidRefreshToken();
         refreshTokenRepository.save(refreshToken);
@@ -333,6 +365,26 @@ public class InMemoryRefreshTokenRepositoryTest {
         Instant now = expiresAt.minusMillis(timeOffset);
 
         assertThrows(InvalidRequestException.class, () -> refreshTokenRepository.revokeByTokenHash(null, now));
+    }
+
+    @Test
+    void shouldThrowWhenRevokingByEmptyTokenHash() {
+        RefreshToken refreshToken = createValidRefreshToken();
+        refreshTokenRepository.save(refreshToken);
+        long timeOffset = 2000L;
+        Instant now = expiresAt.minusMillis(timeOffset);
+
+        assertThrows(InvalidRequestException.class, () -> refreshTokenRepository.revokeByTokenHash("", now));
+    }
+
+    @Test
+    void shouldThrowWhenRevokingByBlankTokenHash() {
+        RefreshToken refreshToken = createValidRefreshToken();
+        refreshTokenRepository.save(refreshToken);
+        long timeOffset = 2000L;
+        Instant now = expiresAt.minusMillis(timeOffset);
+
+        assertThrows(InvalidRequestException.class, () -> refreshTokenRepository.revokeByTokenHash("   ", now));
     }
 
     @Test

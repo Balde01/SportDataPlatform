@@ -44,6 +44,9 @@ public class InMemoryRefreshTokenRepository implements RefreshTokenRepository {
         if (tokenHash == null) {
             throw InvalidRequestException.nullValue("tokenHash");
         }
+        if (tokenHash.isBlank()) {
+            throw InvalidRequestException.invalidValue("tokenHash");
+        }
 
         UUID tokenId = idByTokenHashMap.get(tokenHash);
         if (tokenId == null) {
@@ -60,6 +63,9 @@ public class InMemoryRefreshTokenRepository implements RefreshTokenRepository {
     public synchronized RefreshToken consumeValidByTokenHash(String tokenHash, Instant now) {
         if (tokenHash == null) {
             throw InvalidRequestException.nullValue("tokenHash");
+        }
+        if (tokenHash.isBlank()) {
+            throw InvalidRequestException.invalidValue("tokenHash");
         }
 
         if (now == null) {
@@ -87,6 +93,10 @@ public class InMemoryRefreshTokenRepository implements RefreshTokenRepository {
 
         if (tokenHash == null) {
             throw InvalidRequestException.nullValue("tokenHash");
+        }
+
+        if (tokenHash.isBlank()) {
+            throw InvalidRequestException.invalidValue("tokenHash");
         }
 
         if (now == null) {
